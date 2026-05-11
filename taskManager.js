@@ -16,6 +16,7 @@ function createTask(title, priority) {
 
     // Crear el objeto tarea
     const nuevaTarea = {
+        id: getMaxId() + 1,
         title: title,
         priority: priority,
         done: false
@@ -50,6 +51,17 @@ function showTasks(priority) {
     console.log('Lista de tareas:');
     tareasAMostrar.forEach((tarea, index) => {
         const estado = tarea.done ? 'Completada' : 'Pendiente';
-        console.log(`${index + 1}. ${tarea.title} - Prioridad: ${tarea.priority} - Estado: ${estado}`);
+        console.log(`${index + 1}. ID: ${tarea.id} - ${tarea.title} - Prioridad: ${tarea.priority} - Estado: ${estado}`);
     });
+}
+
+/**
+ * Obtiene el ID más alto existente en el array de tareas.
+ * @returns {number} El ID más alto o 0 si no hay tareas.
+ */
+function getMaxId() {
+    if (tareas.length === 0) {
+        return 0;
+    }
+    return Math.max(...tareas.map(tarea => tarea.id));
 }
