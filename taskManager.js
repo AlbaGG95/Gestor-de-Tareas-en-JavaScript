@@ -65,3 +65,14 @@ function getMaxId() {
     }
     return Math.max(...tareas.map(tarea => tarea.id));
 }
+
+// Ejemplos de uso
+createTask("Estudiar JavaScript", 4);
+createTask("Hacer ejercicio", 2);
+createTask("Comprar víveres", 3);
+
+console.log("Todas las tareas:");
+showTasks();
+
+console.log("\nTareas de prioridad 3:");
+showTasks(3);
